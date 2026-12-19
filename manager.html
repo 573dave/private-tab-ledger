@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tab DB Manager</title>
+  <link rel="stylesheet" href="manager.css">
+  <script type="module" src="manager.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <h1>Tab&nbsp;DB</h1>
+      <p class="file-line">
+        <span id="fileName" class="file-name">No file open</span>
+        <span id="dirtyMark" class="dirty" hidden title="Unsaved changes">● unsaved</span>
+        <span id="privacyBadge" class="badge" hidden>private window</span>
+      </p>
+    </div>
+    <p id="stats" class="stats" aria-live="polite"></p>
+  </header>
+
+  <nav class="toolbar" aria-label="File">
+    <div class="group">
+      <button id="newBtn" type="button">New</button>
+      <button id="openBtn" type="button" title="Open a tab DB (Ctrl+O)">Open…</button>
+      <button id="importBtn" type="button" title="Merge another JSON file, a v1 HTML export, or a bookmarks export">Import…</button>
+      <button id="saveBtn" type="button" class="primary" title="Save (Ctrl+S)">Save</button>
+      <button id="saveAsBtn" type="button">Save as…</button>
+    </div>
+    <div class="group capture">
+      <button id="captureBtn" type="button" class="accent">Save tabs</button>
+      <label class="inline">from
+        <select id="captureScope">
+          <option value="window">this window</option>
+          <option value="all">all windows</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="skipDupes" checked> skip saved</label>
+      <label class="inline" title="Tabs are only closed after the file is written to disk. Pinned tabs are never closed.">
+        <input type="checkbox" id="closeAfter"> close after saving
+      </label>
+    </div>
+  </nav>
+
+  <div class="filters" role="search">
+    <input type="search" id="searchInput" placeholder="Filter by title or URL   ( / )" aria-label="Filter by title or URL" autocomplete="off">
+    <select id="ratingFilter" aria-label="Filter by rating">
+      <option value="">Any rating</option>
+      <option value="5">★★★★★</option>
+      <option value="4">★★★★ and up</option>
+      <option value="3">★★★ and up</option>
+      <option value="2">★★ and up</option>
+      <option value="1">★ and up</option>
+      <option value="0">Unrated</option>
+    </select>
+    <button id="themeBtn" type="button" class="ghost" aria-label="Change theme"></button>
+  </div>
+
+  <main id="sessions" class="sessions"></main>
+
+  <section id="emptyState" class="empty" hidden>
+    <h2>Nothing here yet</h2>
+    <p><strong>Save tabs</strong> to capture this window, or <strong>Open…</strong> a saved file.</p>
+    <p class="fine">Tabs are kept in memory and in the file you choose, never in browser storage. Closing this page without saving discards them.</p>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="toastAction" type="button" hidden>Undo</button>
+  </div>
+</body>
+</html>

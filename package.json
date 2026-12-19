@@ -1,0 +1,13 @@
+{
+  "name": "private-tab-ledger",
+  "version": "3.0.0",
+  "private": true,
+  "license": "Unlicense",
+  "type": "module",
+  "description": "Private-browsing-friendly tab saver: tabs live in JSON files you control, never in browser storage.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "coverage": "node --test --experimental-test-coverage tests/*.test.js",
+    "e2e": "node tests/e2e.mjs"
+  }
+}

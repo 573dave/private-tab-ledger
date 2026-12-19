@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Tab DB Manager",
+  "version": "3.0.0",
+  "description": "Save, rate and reopen tabs from private windows. Tabs live only in JSON files you choose — never in browser storage.",
+  "minimum_chrome_version": "123",
+  "incognito": "split",
+  "permissions": ["tabs", "favicon", "downloads", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Tab DB Manager",
+    "default_icon": {
+      "16": "icon16.png",
+      "128": "icon128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Open Tab DB Manager"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
