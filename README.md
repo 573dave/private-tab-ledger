@@ -21,8 +21,78 @@ Private windows forget everything when they close, which is the point. Sometimes
 1. Download or clone this repo.
 2. Open `chrome://extensions` (Brave: `brave://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the repo folder.
-4. Open the extension's **Details** and turn on **Allow in Incognito** (Brave: *Allow in Private*).
+4. Allow it in private windows (see below).
 5. Click the toolbar icon or press **Alt+Shift+K**.
+
+### Enable it in private / incognito windows
+
+Browsers disable extensions in private windows until you allow them, one extension at a time.
+
+- **Chrome / Edge:** `chrome://extensions` → **Tab DB Manager** → **Details** → turn on **Allow in Incognito**.
+- **Brave:** `brave://extensions` → **Tab DB Manager** → **Details** → turn on **Allow in Private**.
+
+Then open a private window (`Ctrl+Shift+N`, or `⌘+Shift+N` on macOS). The toolbar icon may be hidden under the puzzle-piece menu; pin it there. The private window gets its own copy of the manager, which can't see your regular tabs, and the regular one can't see your private tabs.
+
+### A Brave shortcut that opens private (or through a SOCKS5 proxy)
+
+Brave accepts Chromium command-line switches:
+
+| Switch | Effect |
+|---|---|
+| `--incognito` | Opens straight into a private window. |
+| `--proxy-server="socks5://127.0.0.1:1080"` | Sends all traffic through a SOCKS5 proxy (there's no `--socks5` switch; this is the one). Hostnames are resolved by the proxy. |
+| `--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"` | Recommended alongside the proxy: stops Brave doing local DNS lookups (e.g. prefetching), so DNS doesn't leak around the proxy. |
+| `--user-data-dir="<folder>"` | Uses a separate profile. **Needed for the proxy switches to work while Brave is already open** (see the note below). |
+
+Replace `127.0.0.1:1080` with your proxy's address and port.
+
+> **Important:** if Brave is already running with the same profile, a new launch just hands off to the running browser and **ignores proxy switches**. That means traffic would *not* go through the proxy. Either close Brave completely first, or give the proxied shortcut its own `--user-data-dir`, which also keeps its history, cookies and extensions separate. In a new profile you'll need to load this extension and allow it in private again.
+
+**Windows.** Right-click the desktop → **New → Shortcut**, and paste a target such as:
+
+```
+"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" --incognito
+```
+
+```
+"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" --incognito --user-data-dir="C:\BraveProxy" --proxy-server="socks5://127.0.0.1:1080" --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"
+```
+
+Use a full folder path for `--user-data-dir` in a shortcut; environment variables like `%LOCALAPPDATA%` aren't reliably expanded there. The **Target** field is limited to 260 characters. If yours is too long, put the command in a file such as `Brave-Proxy.cmd` and point a shortcut at that file:
+
+```bat
+@echo off
+start "" "C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" ^
+  --incognito ^
+  --user-data-dir="%LOCALAPPDATA%\BraveProxy" ^
+  --proxy-server="socks5://127.0.0.1:1080" ^
+  --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"
+```
+
+(To hide the console window flash, set the shortcut's **Run** option to *Minimized*.)
+
+**macOS.** In Terminal, or saved as an Automator/Shortcuts "Run Shell Script" app:
+
+```sh
+open -na "Brave Browser" --args --incognito \
+  --user-data-dir="$HOME/Library/Application Support/BraveProxy" \
+  --proxy-server="socks5://127.0.0.1:1080" \
+  --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"
+```
+
+**Linux.** Create `~/.local/share/applications/brave-proxy.desktop`:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Brave (Private, Proxy)
+Icon=brave-browser
+Exec=sh -c 'exec brave-browser --incognito --user-data-dir="$HOME/.config/BraveProxy" --proxy-server=socks5://127.0.0.1:1080 --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"'
+```
+
+(`brave-browser` may be called `brave` on your distro.) Drop the proxy switches for a plain private-window shortcut.
+
+**Check it works:** with the proxy shortcut, visit any "what is my IP" page and confirm it shows the proxy's IP rather than your own. Also check `brave://net-internals/#proxy`, which lists the active proxy settings.
 
 ## Features
 
